@@ -121,7 +121,11 @@ See the **[curated learning-resource guide](../learning/RESOURCES.md)** for phas
 
 Listed resources are educational and do not prescribe implementation dependencies.
 
-## Initial next PRs — proposed implementation sequencing
+## First executable roadmap
+
+[Phase 1 — Codegrinder v2 roadmap](PHASE_1_ROADMAP.md) defines the ordered implementation PRs for connectivity and ingestion integrity. See [Codegrinder setup and execution](../development/CODEGRINDER.md) for the configured workflow, local checks and host prerequisites. Phases 2–8 retain the product-level scope here and receive separate execution roadmaps as their designs mature.
+
+## Initial next PRs — implementation sequencing overview
 
 1. P1 technical contract: canonical IDs, source registry/authority declarations, observation and evidence model, versioned intake contracts, adapter capability matrix and error/quality states.
 2. Deterministic fixture, durable intake/validation/quarantine and first vertical protocol slice with replay and integration tests.
