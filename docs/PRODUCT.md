@@ -2,17 +2,17 @@
 
 ## Repository description
 
-> Domain-independent industrial intelligence platform supporting Modbus, OPC UA, MQTT, and BACnet, with temporal graphs, bitemporal history, and Operational Time Travel.
+> Domain-independent industrial intelligence platform supporting Modbus, OPC UA, MQTT, and BACnet, with operational data integrity, temporal graphs, bitemporal history, and Operational Time Travel.
 
 ## Purpose
 
-Indral connects to operational technology, collects and preserves signals and events, and reconstructs what happened across equipment, relationships, and systems — including the difference between **when a fact applied** and **when Indral learned it**.
+Indral connects to operational technology, validates and preserves signals, source evidence and events, reconciles conflicting information, and reconstructs what happened across equipment, relationships, and systems — including the difference between **when a fact applied** and **when Indral learned it**.
 
-It is not primarily a SCADA replacement, a commercial MES, or a building automation controller. Its distinguishing user workflow is **deterministic, evidence-backed historical investigation**.
+It is not primarily a SCADA replacement, a commercial MES, or a building automation controller. Its distinguishing capabilities are **operational data integrity and deterministic, evidence-backed historical investigation**. Indral should explain where information originated, how it was validated and transformed, which evidence supports or contradicts it, and what Indral knew at a particular time.
 
 ## Product organization
 
-- **Indral Core (Phases 1–3):** generic protocol connectivity; asset/source identity and typed relationships; telemetry/historian; state/event/alarm handling; temporal graph; evidence provenance; historical investigation API and generic UI.
+- **Indral Core (Phases 1–3):** generic protocol connectivity and bounded read-side file/API/SQL intake; source authority and contracts; validation, evidence provenance, quarantine and replay; asset/source identity and typed relationships; telemetry/historian; state/event/alarm handling; cross-system reconciliation; temporal graph; historical investigation API and generic UI.
 - **Manufacturing (Phase 4):** ISA-95-informed entities, production orders and execution, OEE/downtime, quality, materials/batches, traceability, MES/CMMS integration and manufacturing investigations.
 - **Smart Buildings (Phase 5; separately scheduled):** buildings/spaces/zones, BAS/HVAC/energy concepts, facilities maintenance, and building investigations. This is a distinct domain application, **not** part of Core.
 - **Platform maturity (Phase 6):** hardening and local/AWS deployment parity for the completed target product. Basic security and recovery requirements apply from the first phase.
@@ -33,7 +33,7 @@ Manufacturing is the first domain to implement. Smart Buildings is independently
 
 ## Out of scope for the initial core
 
-Manufacturing orders, OEE, batch genealogy, HVAC systems, building zones, occupancy comfort, ERP, advanced scheduling, active device control, automation optimization, domain-specific ontologies, full BACnet stack/network management, native Quervant graph/ontology requirements, and LLM agents.
+Manufacturing orders, OEE, batch genealogy, HVAC systems, building zones, occupancy comfort, ERP business semantics and vendor integrations, GPS/geofence/fleet workflows, advanced scheduling, active device control, automation optimization, domain-specific ontologies, full BACnet stack/network management, native Quervant graph/ontology requirements, and LLM agents.
 
 ## Outcomes to validate
 
@@ -41,4 +41,8 @@ Manufacturing orders, OEE, batch genealogy, HVAC systems, building zones, occupa
 2. Query device health, assets, live measurements, alarms and stored history.
 3. Reconstruct asset relationships and events at valid time T given knowledge available at time K.
 4. Link investigation findings to persisted source evidence and distinguish observation, correlation and causal hypothesis.
-5. Add Manufacturing and Smart Buildings as separate consumers without migrating domain assumptions out of Core.
+5. Demonstrate validation and quarantine of schema drift, isolated deterministic replay and reliable event/alarm processing.
+6. Explain conflicting comparable observations, authority rules, corrections and unresolved discrepancies at historical knowledge cutoffs.
+7. Add Manufacturing and Smart Buildings as separate consumers without migrating domain assumptions out of Core.
+
+See [operational data integrity](architecture/OPERATIONAL_DATA_INTEGRITY.md) for the cross-phase contract.

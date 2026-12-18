@@ -7,11 +7,13 @@
 - Repeatable setup, deterministic test fixtures and documented test commands.
 - Unit, integration and end-to-end tests for each new vertical slice; security and fault cases relevant to that slice.
 - Explicit schemas/contracts, migrations, API error responses and version compatibility expectations.
-- Source provenance and quality retained wherever data is transformed.
+- Source provenance, validation outcomes, quality, mapping and rule versions retained wherever data is transformed.
+- Record ids and explicit retention/access rules preserve traceability; historical corrections and reprocessing keep prior outcomes discoverable.
+- Replay uses controlled inputs and clocks in an isolated environment, with no real operational writes or outbound notifications.
 - No uncontrolled device writes. No secret values in logs, traces, screenshots or example configurations.
 - Human-verifiable local demonstration; do not claim completed functionality solely because docs describe it.
 
-## Phase 1: protocol foundation
+## Phase 1 — Connectivity and ingestion integrity
 
 **Functional acceptance**
 - [ ] Core asset identity and native source identity are stored distinctly, with configurable mappings.
@@ -24,9 +26,15 @@
 - [ ] No HVAC, production-order or business process types are required in Core.
 - [ ] Ignition can exchange/observe planned data for supported interoperability paths, while Indral also starts without Ignition.
 
-**Negative tests:** unreachable endpoints; malformed data; duplicate native names; corrupted payload; missing source timestamp; disconnect/reconnect; attempted unsupported write.
+- [ ] Source registry declares authority per fact type/context and records mapping/contract versions and source health expectations.
+- [ ] Locally reproducible CSV/Excel, read-only historian/SQL and REST inputs use the common ingestion/evidence contract; no vendor-specific domain API is needed.
+- [ ] Validation detects missing/renamed columns or fields, invalid types/units/ranges and malformed inputs; invalid records are quarantined with original evidence or durable reference and explicit rejection reason. A bad input never appears as an accepted fact.
+- [ ] Retried deliveries do not create duplicate accepted records; independently captured equal-valued samples remain distinct. Indeterminate identity or coverage is visible.
+- [ ] Capture and replay a historical fixture with fixed payloads, order, clocks and configuration versions. Repeated runs yield equivalent accepted/rejected outcomes and cannot modify live history or send notifications.
 
-## Phase 2: operational platform
+**Negative tests:** unreachable endpoints; malformed data; duplicate native names; corrupted payload; missing source timestamp; disconnect/reconnect; attempted unsupported write; renamed/missing spreadsheet field; incompatible unit; repeated delivery versus distinct identical samples; replay side-effect isolation.
+
+## Phase 2 — Operational data platform and event processing
 
 **Functional acceptance**
 - [ ] Values, native source references, timestamps, quality and ingestion state persist to PostgreSQL.
@@ -36,9 +44,15 @@
 - [ ] Buffer/retry and dedup behavior is specified, exercised and observable; missing intervals are visible.
 - [ ] No assumption that devices provide perfect clocks, ordered delivery or complete samples.
 
-**Negative tests:** simulated outage, out-of-order observations, replay, database restart, inconsistent device/source status.
+- [ ] Durable store-and-forward survives a simulated failure and restart, retaining receipt, validation and delivery lineage; the UI identifies gaps and stale/unknown sources.
+- [ ] A noisy generic threshold fixture produces the expected transitions and alarm lifecycle using configured debounce, hysteresis, time windows and minimum dwell, while raw observations remain available.
+- [ ] Events, alarms, notifications and acknowledgment histories have distinct identities. Suppression, shelving and flood policies reduce repeat deliveries while preserving alarm/observation evidence.
+- [ ] Late inputs and reprocessing follow explicit policies; earlier outputs remain traceable and historical replay does not emit live notifications.
+- [ ] Operator views/API expose data quality, validation failures, source health, quarantine inspection and authorized, audited reprocessing.
 
-## Phase 3: temporal intelligence / Core completion
+**Negative tests:** simulated outage, out-of-order observations, replay, database restart, inconsistent device/source status, invalid schema, stale data, threshold flapping, duplicate event deliveries, notification flood, unsuccessful or unauthorized reprocessing.
+
+## Phase 3 — Temporal intelligence, reconciliation and Core completion
 
 **Functional acceptance**
 - [ ] Asset and relationship history persists valid-time and knowledge-time independently.
@@ -50,7 +64,13 @@
 - [ ] Domain-neutral fixture is sufficient for full Core demonstration; no MES, BAS, Quervant or AI required.
 - [ ] Unknown/incomplete results, source-clock uncertainty and query-budget failures are surfaced, not presented as definitive absence or causality.
 
-**Negative tests:** retroactive correction; relationship reparenting; simultaneous competing assertions; incomplete event stream; no operator-awareness evidence; budget exhaustion.
+- [ ] At one valid time, comparable facts from two sources disagree. Apply documented, versioned rules for source authority, eligibility, unit/tolerance and temporal matching; show the chosen fact or an unresolved discrepancy with all candidates and rationale.
+- [ ] Incompatible semantics/units, absent authority and insufficient evidence cannot silently resolve to a definitive value.
+- [ ] A later source correction or audited manual resolution records the evidence, actor (where applicable), rationale, applicable rule version and new knowledge time; querying the earlier K yields the former state unchanged.
+- [ ] Versioned authority, mapping and rule changes can be reconstructed at K; historical reevaluation uses an explicit evidence/version selection and its outputs remain separate from the recorded history. Earlier knowledge excludes later evidence.
+- [ ] Investigation UI and APIs display quality, evidence provenance, conflicts, resolution/correction history and incompleteness alongside the temporal graph and timeline.
+
+**Negative tests:** retroactive correction; relationship reparenting; simultaneous competing assertions; incomplete event stream; no operator-awareness evidence; budget exhaustion; missing authority; incomparable facts; stale preferred source; rule/configuration change; later manual adjudication; replay isolation.
 
 ## Exit rule
 
@@ -58,4 +78,4 @@ A phase is complete only after automated tests, reproducible documented local se
 
 ## Design-work still required
 
-Protocol-specific Python library/version evaluation; authoritative source ID format; schema and partitioning; ingestion architecture; graph traversal interface; event/correction identity; time consistency and clock policy; test topology; app modularity; deployment. Separate design PRs must resolve these before implementation.
+Protocol-specific Python library/version evaluation; authoritative source ID format; versioned contract, provenance and quarantine schema; schema and partitioning; durable intake and replay semantics; event identity and late-data rules; notification safety; source authority/reconciliation and manual resolution policy; graph traversal interface; event/correction identity; time consistency and clock policy; test topology; app modularity; deployment. Separate design PRs must resolve these before implementation.

@@ -14,10 +14,12 @@
 
 - [Core architecture and domain boundaries](architecture/CORE_BOUNDARIES.md)
 - [Four-protocol connectivity design](architecture/CONNECTIVITY.md)
+- [Operational data integrity](architecture/OPERATIONAL_DATA_INTEGRITY.md)
 - [Temporal model and Operational Time Travel](architecture/TEMPORAL_MODEL.md)
 - [Reference scenarios and validation](architecture/REFERENCE_SCENARIOS.md)
 - [Core Phase 1–3 acceptance plan](roadmap/CORE_ACCEPTANCE.md)
 - [ADR-0001 — Foundational architecture](decisions/ADR-0001-foundation.md)
+- [ADR-0002 — Operational data integrity](decisions/ADR-0002-operational-data-integrity.md)
 
 ## Reading rules
 
@@ -26,6 +28,7 @@
 3. **Core (Phases 1–3)** remains domain-independent. Manufacturing/MES (Phase 4) and optional Smart Buildings/BAS (Phase 5) own their specific semantics.
 4. **Modbus, OPC UA, MQTT and BACnet connectivity** are Core features; support does not imply active control or every profile of each protocol.
 5. **Quervant and AI are not dependencies** of any Core or Manufacturing feature.
-6. Course materials are educational references, not tool/library selections or product dependencies.
+6. Operational data integrity spans ingestion, event processing, reconciliation and historical reconstruction across Core Phases 1–3.
+7. Course materials are educational references, not tool/library selections or product dependencies.
 
 Architectural scope changes should update the roadmap and an ADR.

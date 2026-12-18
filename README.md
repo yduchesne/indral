@@ -1,12 +1,12 @@
 # Indral
 
-**Domain-independent industrial intelligence platform supporting Modbus, OPC UA, MQTT, and BACnet, with temporal graphs, bitemporal history, and Operational Time Travel.**
+**Domain-independent industrial intelligence platform supporting Modbus, OPC UA, MQTT, and BACnet, with operational data integrity, temporal graphs, bitemporal history, and Operational Time Travel.**
 
 > **Project status: Under development.** Indral is currently in the architecture and planning stages. The features described in this repository are intended capabilities; they are **not yet implemented or production-ready**.
 
-Indral is a local-first, read-only-by-default platform for integrating operational systems, preserving equipment and event history, and reconstructing incidents across time, assets, and evidence.
+Indral is a local-first, read-only-by-default platform for integrating operational systems, validating and tracing operational data, preserving equipment and event history, and reconstructing incidents across time, assets, and evidence.
 
-**Indral Core (Phases 1–3)** provides multi-protocol connectivity, a PostgreSQL historian, operational events and alarms, bitemporal asset relationships, and historical investigation. **Manufacturing/MES (Phase 4)** is its first domain application. **Smart Buildings/BAS (Phase 5)** is a separate optional domain. PostgreSQL remains authoritative; Ignition is an optional external integration. Quervant and AI are later, non-blocking extensions.
+**Indral Core (Phases 1–3)** provides multi-protocol connectivity, operational data integrity (source authority, validation, lineage, replay and reconciliation), a PostgreSQL historian, operational events and alarms, bitemporal asset relationships, and historical investigation. **Manufacturing/MES (Phase 4)** is its first domain application. **Smart Buildings/BAS (Phase 5)** is a separate optional domain. PostgreSQL remains authoritative; Ignition is an optional external integration. Quervant and AI are later, non-blocking extensions.
 
 ## Documentation
 
@@ -20,9 +20,11 @@ Indral is a local-first, read-only-by-default platform for integrating operation
 | [Core acceptance criteria](docs/roadmap/CORE_ACCEPTANCE.md) | Testable completion gates for Phases 1–3 |
 | [Core architecture and domain boundaries](docs/architecture/CORE_BOUNDARIES.md) | Core versus Manufacturing and Smart Buildings responsibilities |
 | [Protocol connectivity design](docs/architecture/CONNECTIVITY.md) | Modbus TCP, OPC UA, MQTT, BACnet/IP and shared adapter contracts |
+| [Operational data integrity](docs/architecture/OPERATIONAL_DATA_INTEGRITY.md) | Domain-neutral source authority, validation, replay, reliable events and reconciliation |
 | [Bitemporal model and Operational Time Travel](docs/architecture/TEMPORAL_MODEL.md) | Valid/knowledge time, historical graph and provenance |
 | [Reference scenarios](docs/architecture/REFERENCE_SCENARIOS.md) | Domain-neutral fixtures and future manufacturing/building demonstrations |
 | [ADR-0001 — Foundation](docs/decisions/ADR-0001-foundation.md) | Formal baseline architectural decision and unresolved design items |
+| [ADR-0002 — Operational data integrity](docs/decisions/ADR-0002-operational-data-integrity.md) | Integrity requirements across the three Core phases |
 
 ## Development approach
 

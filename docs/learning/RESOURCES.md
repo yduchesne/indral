@@ -1,9 +1,11 @@
 # Indral — Learning resources mapped to the product roadmap
 
-**Curated:** 2026-10-31 · **Status:** Learning guide, not an implementation specification.  
+**Curated:** 2026-10-31 · **Integrity topics updated:** 2026-12-18 · **Status:** Learning guide, not an implementation specification.  
 **Roadmap:** [Phases 1–8](../roadmap/ROADMAP.md) · **Initial focus:** Phases 1–3 (domain-independent Core), followed by Phase 4 (Manufacturing). Phase 5 (Smart Buildings) is an independent, optional domain. Phases 7–8 (Quervant and AI) are deferred.
 
 **OT Security is a cross-cutting learning track from Phase 1:** use the dedicated **[OT Security curriculum](OT_SECURITY.md)** for free CISA/INL courses, ISA/IEC 62443 introductory modules, secure industrial protocol configuration, MITRE ATT&CK for ICS, passive monitoring, assessment, and incident response. The Phase 6 section below is a brief deployment-oriented subset.
+
+**Operational data integrity is also cross-cutting:** study intake contracts and validation in Phase 1, reliable event/alarm processing in Phase 2, and evidence-based reconciliation in Phase 3. See the [integrity architecture](../architecture/OPERATIONAL_DATA_INTEGRITY.md). Resources introduce concepts and techniques without selecting additional mandatory libraries or services.
 
 ## How to use this guide
 
@@ -17,9 +19,9 @@ This is a practical curriculum for a software engineer learning industrial conne
 
 | Phase | Main subjects | Start here |
 |---|---|---|
-| **1 — Connectivity** | OT networking; Modbus TCP, OPC UA, MQTT, BACnet/IP; basic asset identity; Ignition | Cisco OT Fundamentals; Inductive University; OPC UA Connect; BACnet Institute |
-| **2 — Operational Data** | SCADA, historian, alarm/event models, quality, reliability, PostgreSQL, htmx/ECharts | Inductive University historian/alarming; PostgreSQL; htmx examples |
-| **3 — Temporal Intelligence** | Valid/knowledge time, corrections, graph, incident timelines, provenance | Martin Fowler bitemporal history; PostgreSQL ranges; W3C PROV |
+| **1 — Connectivity** | OT networking; Modbus TCP, OPC UA, MQTT, BACnet/IP; source identity/authority; contracts, validation, file imports and replay; Ignition | Cisco OT Fundamentals; Inductive University; OPC UA Connect; BACnet Institute; GX Core |
+| **2 — Operational Data** | SCADA, historian, event-time processing, alarms, deduplication, quality, reliability, PostgreSQL, htmx/ECharts | Inductive University historian/alarming; Beam programming guide; PostgreSQL; htmx examples |
+| **3 — Temporal Intelligence** | Valid/knowledge time, corrections, graph, incident timelines, provenance, cross-source reconciliation | Martin Fowler bitemporal history; PostgreSQL ranges; W3C PROV |
 | **4 — Manufacturing** | MES/MOM, ISA-95, production, OEE, six big losses, genealogy, quality, CMMS | Sepasoft MES courses/tutorials; ISA-95 free module; Vorne OEE |
 | **5 — Smart Buildings (optional)** | BAS/HVAC, equipment/zone semantics, Brick/Haystack, energy | BACnet Institute; Brick; Project Haystack |
 | **6 — Reliability and Deployment** | OT security, recovery, observability, edge-to-AWS | CISA/INL free ICS courses; NIST OT security; AWS Greengrass |
@@ -28,7 +30,7 @@ This is a practical curriculum for a software engineer learning industrial conne
 
 ---
 
-## Phase 1 — Industrial connectivity and operational modeling (Indral Core)
+## Phase 1 — Connectivity and ingestion integrity (Indral Core)
 
 **Outcome:** All four read-oriented protocol adapters feed a domain-neutral source/asset model. Ignition is an **optional external system**.
 
@@ -74,13 +76,22 @@ This is a practical curriculum for a software engineer learning industrial conne
 | [BAC0 Python — Getting Started](https://bac0.readthedocs.io/en/latest/getstarted.html) — Free guided examples | Practical BACnet/IP discovery, device interaction and property reads. Uses BACpypes3; a useful candidate for fixture/protocol-library evaluation, **not** a locked technology choice. |
 | [BACnet Committee — FAQ](https://bacnet.org/faq/) — Free reference | Terminology and implementation context after the introductory course. |
 
+### Source authority, data contracts, validation and import reliability
+
+| Resource and access | Description / what to practice |
+|---|---|
+| [Bitol — Open Data Contract Standard](https://bitol.io/odcs/) — Free specification and examples | Study ownership, schema, quality expectations and contract versioning as concepts for producer/consumer agreements. Build a small local contract for a measurement export. |
+| [Great Expectations — GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) — Free documentation | Explore expectation suites and validation results. Practice failing on unexpected schema, types, missing fields or invalid ranges and recording the failure reason. |
+| [pandas — read_excel](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) — Free API reference and examples | Learn explicit sheet/column/type selection. Import a synthetic Excel file, deliberately change the layout, and test contract rejection and later re-import. The library is an example, not a selection. |
+| [Event Sourcing — Martin Fowler](https://martinfowler.com/eaaDev/EventSourcing.html) — Free architecture article | Learn why capturing input events enables replay and reprocessing. Compare captured-input replay with safe, deterministic fixtures and isolated outputs. |
+
 **OT Security alongside Phase 1:** start [CISA/INL ICS Cybersecurity 100W/210W](OT_SECURITY.md#A-foundations-ot-networks-safety-and-threat-modeling) and [OPC UA Security and PKI](https://opcuaconnect.com/en/learn/build/security-and-pki/). Design read-only capability enforcement, bounded network discovery, secure connection configuration, and test identities before protocol implementation.
 
-**Indral exercise:** Run one synthetic source for each protocol. Capture native locator, canonical asset ID, value, quality and timestamp provenance. Deliberately omit one source timestamp; interrupt/reconnect all sources; use both BACnet discovery and explicitly configured known-device access. Confirm no write commands are exposed.
+**Indral exercise:** Run one synthetic source for each protocol. Capture native locator, canonical asset ID, value, quality and timestamp provenance. Deliberately omit one source timestamp; interrupt/reconnect all sources; use both BACnet discovery and explicitly configured known-device access. Confirm no write commands are exposed. Add a versioned file contract, reject a renamed column and bad unit, retain the quarantine reference, and replay the same data/order/configuration twice with identical validation outcomes and no live effects.
 
 ---
 
-## Phase 2 — Operational data platform (Indral Core)
+## Phase 2 — Operational data platform and event processing (Indral Core)
 
 **Outcome:** PostgreSQL historian, generic events/alarms, source-health monitoring and FastAPI/Jinja2/htmx/ECharts UI.
 
@@ -91,6 +102,13 @@ This is a practical curriculum for a software engineer learning industrial conne
 | [Inductive University](https://inductiveuniversity.com/) — Free courses | Take the **Tag Historian, Alarming, Database, Tag and Gateway** lessons. Study deadbands, quality, alarm lifecycle, history and store-and-forward. |
 | [Ignition — Alarm study guide](https://training.inductiveautomation.com/core-certification/study-guide/topics-covered/alarming/) — Free study material | Alarm detection, acknowledgments, journaling and notifications. Separate device connection errors from process alarms. |
 | [Sepasoft — MES training videos](https://www.sepasoft.com/video-library/) — Free video library | Preview machine states, OEE inputs and production dashboards; contextual learning **only**—no MES rules in Core. |
+
+### Event-time processing and alarm reliability
+
+| Resource and access | Description / what to practice |
+|---|---|
+| [Apache Beam — Programming Guide](https://beam.apache.org/documentation/programming-guide/) — Free tutorial/reference | Study event time, processing time, windowing, watermarks, triggers and late arrivals using the examples. Apply the concepts to deterministic event-processing tests without requiring Beam in the runtime. |
+| [Inductive University](https://inductiveuniversity.com/) — Free courses | Revisit the alarm and tag lessons with an emphasis on deadbands, delayed alarm transitions, acknowledgments and history. Build a local noisy-threshold fixture and test deduplication, hysteresis, dwell and notification suppression. |
 
 ### Time-series, integration reliability and UI
 
@@ -103,11 +121,11 @@ This is a practical curriculum for a software engineer learning industrial conne
 | [Apache ECharts — Getting Started](https://echarts.apache.org/handbook/en/get-started/) — Free tutorial | Timeline, historian trend and alarm visualization; practice zoom, missing samples and status indicators. |
 | [Grafana — Learning Hub](https://grafana.com/docs/learning-hub/) — Free learning resources; hosted features may cost | Optional supplemental exercises in telemetry, metrics, logs and incident investigations, not a replacement for Indral UI. |
 
-**Indral exercise:** Build a generic equipment/connection dashboard, historian plots, event/alarm journal and a diagnostic panel across all four protocols. Inject duplicate samples, a missing interval, an out-of-order event and a restart. Do not silently interpolate gaps or invent source timestamps.
+**Indral exercise:** Build a generic equipment/connection dashboard, historian plots, event/alarm journal and a diagnostic panel across all four protocols. Inject duplicate samples, a missing interval, an out-of-order event and a restart. Do not silently interpolate gaps or invent source timestamps. Simulate a noisy threshold with explicit dwell/hysteresis, inspect the raw values and resulting transitions, test alarm suppression with a local notification sink, and exercise reprocessing and restart recovery.
 
 ---
 
-## Phase 3 — Temporal intelligence and Operational Time Travel (Indral Core)
+## Phase 3 — Temporal intelligence, reconciliation and Operational Time Travel (Indral Core)
 
 **Outcome:** Bitemporal entities/relationships, historic graph, evidence provenance, deterministic incident timeline and time (T, K) reconstruction.
 
@@ -129,6 +147,8 @@ This is a practical curriculum for a software engineer learning industrial conne
 | [Event Sourcing — Martin Fowler](https://martinfowler.com/eaaDev/EventSourcing.html) — Free architecture article | Compare immutable event logs/replay with bitemporal historical state; related concepts that are **not interchangeable**. |
 
 **Indral exercise:** A measurement valid at 09:58 arrives at 11:30. At operational time T=10:00, compare knowledge cutoff K=10:10 with K=12:00; add a retroactive relationship correction and prove neither destroys what was previously recorded. Distinguish Indral's recorded knowledge from actual operator awareness.
+
+**Reconciliation exercise:** Reuse the data-contract examples, W3C PROV primer and bitemporal history article. Two sources disagree about the same measurement. Configure fact-specific authority, freshness and tolerance. Record the later assertion and a subsequent correction; compare historical knowledge cutoffs and explain both the selected value (or unresolved status) and alternatives. Repeat with an authority-rule change. Evaluate an alternative rule in a separate historical run and label it hypothetical.
 
 ---
 
