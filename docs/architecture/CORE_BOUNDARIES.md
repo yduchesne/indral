@@ -66,7 +66,7 @@ A new domain may introduce its own relational tables, external API endpoints, sc
 - Domain services attach domain facts and relationships to canonical IDs through documented APIs/repositories.
 - Persist received evidence or durable native references, normalized results, validation outcomes and mapping/contract versions. Retain enough metadata to explain or re-interpret an observation after mapping changes.
 - Core provides generic authority, validation, replay, reconciliation and audited resolution mechanisms. Domain modules configure business meanings, comparable facts and policies. See [Operational data integrity](OPERATIONAL_DATA_INTEGRITY.md).
-- Core holds authoritative relational and temporal records in PostgreSQL. Quervant can later index projections, but cannot silently become the source of truth.
+- Core holds authoritative relational and temporal records in PostgreSQL. Quervant can later index projections, but cannot silently become the source of truth. All Indral-owned production PostgreSQL reads and writes use typed repository interfaces and implementations that invoke versioned stored functions; inline application SQL in Python is prohibited. See [ADR-0003](../decisions/ADR-0003-stored-function-persistence.md).
 - Domain-specific rules can classify or correlate events, but must distinguish asserted facts from derived results. Inference and investigation layers should expose evidence and rules used.
 
 ## Implementation posture

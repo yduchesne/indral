@@ -16,6 +16,8 @@
 
 ## Architecture and validation
 
+- [Architecture overview and mandatory persistence model](ARCHITECTURE.md)
+
 - [Core architecture and domain boundaries](architecture/CORE_BOUNDARIES.md)
 - [Four-protocol connectivity design](architecture/CONNECTIVITY.md)
 - [Operational data integrity](architecture/OPERATIONAL_DATA_INTEGRITY.md)
@@ -24,6 +26,7 @@
 - [Core Phase 1–3 acceptance plan](roadmap/CORE_ACCEPTANCE.md)
 - [ADR-0001 — Foundational architecture](decisions/ADR-0001-foundation.md)
 - [ADR-0002 — Operational data integrity](decisions/ADR-0002-operational-data-integrity.md)
+- [ADR-0003 — Stored-function-only PostgreSQL persistence](decisions/ADR-0003-stored-function-persistence.md)
 
 ## Reading rules
 
@@ -35,4 +38,4 @@
 6. Operational data integrity spans ingestion, event processing, reconciliation and historical reconstruction across Core Phases 1–3.
 7. Course materials are educational references, not tool/library selections or product dependencies.
 
-Architectural scope changes should update the roadmap and an ADR.
+All project documentation lives under `docs/`, except the repository's root `README.md`. Root `AGENTS.md` and tool-required Codegrinder files remain in their designated locations as operational instructions/configuration, not general documentation. Architectural scope changes should update the architecture entry point, the roadmap and an ADR as applicable.

@@ -1,4 +1,4 @@
-# Phase 1 execution-roadmap decomposition (P1-r2)
+# Phase 1 execution-roadmap decomposition (P1-r3)
 
 The [Phase 1 execution roadmap](ROADMAP.md) replaces the 13 proposed P1-r1 cycles before implementation begins. The approved scope remains connectivity and ingestion integrity. Every new PR starts pending and has one primary independently verifiable concern. There are 28 capability slices plus P1-01A, a separate security-tooling baseline added before any operational feature work following the [coding-agent instructions](../../../AGENTS.md).
 
@@ -22,7 +22,7 @@ The previous roadmap was broadest around contracts, persistence, adapter lifecyc
 | P1-12 | P1-26, P1-27 | Ignition qualification script and setup, then actual isolated gateway qualification |
 | P1-13 | P1-28 | Complete Phase 1 evidence-backed local demonstration and independent exit qualification |
 
-Previous identifiers in this table are historical planning identifiers. Only the new [P1-r2 execution roadmap](ROADMAP.md) is configured for Codegrinder. All previous PRs were proposed and unexecuted; the expanded roadmap retains the same product phases.
+Previous identifiers in this table are historical planning identifiers. Only the [P1-r3 execution roadmap](ROADMAP.md) is configured for Codegrinder. P1-r3 retains the P1-r2 slice structure and adds the mandatory stored-function-only persistence contract. All previous PRs were proposed and unexecuted; the expanded roadmap retains the same product phases.
 
 ## Acceptance crosswalk
 
@@ -34,6 +34,7 @@ This table connects the revised slices to the [Phase 1 Core acceptance plan](../
 | Stable canonical/native identities, configurable mappings and versioned fact/context authority; no domain semantics | P1-02, P1-03, P1-06; all acquisition slices |
 | Original evidence, raw/native vs normalized values, unknown time/unit/quality, versioned validation, invalid input and schema drift | P1-03, P1-04, P1-06, P1-08; P1-12–25 |
 | Real durable PostgreSQL, migration, rollback/restart and isolated fixture CI | P1-05, P1-06, P1-07 |
+| Stored-function-only persistence, typed repositories, runtime privilege denial and automated boundary check | P1-06; all subsequent persistence slices |
 | Duplicate deliveries vs distinct identical samples, concurrent/conflicting retries, incomplete identity and coverage | P1-03, P1-07, P1-11, P1-13, P1-15, P1-18, P1-21–25 |
 | Failed input quarantine with original evidence, reason and audited reprocessing without historical loss | P1-04, P1-06, P1-08, P1-22–25 |
 | Shared lifecycle/health, explicit capability/error states, unreachable endpoint and disconnect/reconnect behavior | P1-09, P1-12–21, P1-24, P1-25 |

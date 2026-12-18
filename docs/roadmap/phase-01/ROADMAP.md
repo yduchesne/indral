@@ -1,7 +1,7 @@
 # Indral Phase 1 — Connectivity and ingestion integrity (Codegrinder v2)
 
 version: 2
-roadmap-revision: P1-r2
+roadmap-revision: P1-r3
 base-branch: main
 command-timeout-seconds: 3600
 merge-mode: auto
@@ -16,7 +16,7 @@ Learning: ../../learning/RESOURCES.md and ../../learning/OT_SECURITY.md.
 Run after the planning/bootstrap PR is merged. See ../../development/CODEGRINDER.md for operator prerequisites and checks.
 This is the execution contract; per-PR implementation plans refine interfaces, tests and migration details.
 All 29 PRs start pending (28 agreed slices plus the dedicated P1-01A security-tooling baseline). This revision decomposes the prior 13 proposed PRs before implementation;
-see DECOMPOSITION.md for the scope/acceptance mapping. Changes after execution begins follow Codegrinder's roadmap amendment procedure.
+see DECOMPOSITION.md for the scope/acceptance mapping. P1-r3 retains the same 29 slices and makes stored-function-only PostgreSQL persistence mandatory per AGENTS.md and ../../decisions/ADR-0003-stored-function-persistence.md. Changes after execution begins follow Codegrinder's roadmap amendment procedure.
 -->
 
 ## P1-01: Python project and repeatable development baseline
@@ -187,7 +187,7 @@ Create a reusable real local PostgreSQL qualification environment, a locked supp
 
 ### Acceptance
 - Implement scripts/check-integration.sh to create, initialize, start and clean up a private temporary PostgreSQL cluster with documented native initdb, pg_ctl and client prerequisites on a non-root Linux host. It must never use or mutate an operator/production cluster. Use bounded readiness, isolated endpoints, deterministic cleanup, redacted diagnostics and documented supported versions.
-- Real tests under tests/integration connect, execute a disposable test transaction and verify rollback, shutdown/restart and data continuity. Use the dedicated integration invocation; do not contribute its test coverage to the unit-only gate. Test unavailable or invalid fixture configuration, timeout and failed setup; the script fails on missing or unexecuted required tests and preserves useful diagnostics.
+- Real tests under tests/integration connect, execute a disposable test transaction and verify rollback, shutdown/restart and data continuity. Non-production setup/diagnostic SQL is maintained in versioned SQL files, not embedded in Python. No application persistence path is introduced. Use the dedicated integration invocation; do not contribute its test coverage to the unit-only gate. Test unavailable or invalid fixture configuration, timeout and failed setup; the script fails on missing or unexecuted required tests and preserves useful diagnostics.
 - Extend existing indral-ci to provision supported PostgreSQL binaries and execute the same real gate; keep unit coverage verification independent and preserve its stable check name. The host-only gate is implemented and runnable in this PR.
 - Document local setup, test credentials isolation and cleanup behavior. No Indral production schema, durable evidence repository, adapter or historian.
 
@@ -215,16 +215,18 @@ Create a reusable real local PostgreSQL qualification environment, a locked supp
 pending
 
 ### Goal
-Implement minimal explicit PostgreSQL migrations and the evidence/intake repository using the established registry, evidence and validator contracts. Deliver atomic recording of source/configuration versions, received evidence, validation outcomes and accepted observations in one documented boundary. No live adapter is exposed yet.
+Implement minimal explicit PostgreSQL SQL migrations and typed abstract evidence/intake repository interfaces with concrete PostgreSQL implementations invoking versioned stored functions, as mandated by AGENTS.md and ADR-0003. Use the established registry, evidence and validator contracts. Deliver atomic recording of source/configuration versions, received evidence, validation outcomes and accepted observations in one documented boundary. No live adapter is exposed yet.
 
 ### Dependencies
 - P1-05
 
 ### Acceptance
 - Apply migrations and verify normal startup/restart against the real P1-05 cluster. Persist versioned registry/mapping/authority/contract references and original evidence or a durable reference, with actual receiver/commit timestamps, native identities, status, provenance and applicable version links.
+- Implement all Indral-owned application read/write SQL in versioned stored functions, with concrete repositories restricted to fixed parameterized function invocations and typed result mapping. Use separate migration and least-privilege runtime roles; grant execution of approved functions and deny direct application-table access to runtime roles. Real tests prove both the repository/function path and runtime-role denial of direct table access.
+- Add a mandatory automated persistence-boundary check to scripts/check.sh and therefore indral-ci. Regression tests prove rejection of inline application SQL, ORM/query-builder or direct database access outside the approved production repository invocation boundary. Preserve the check in all later PRs; independent review and real database privilege checks complement it.
 - Accepted outcome and normalized observation are committed consistently with the source evidence. Rejected outcome retains original input and diagnostic reasons and cannot enter accepted-observation queries. Preserve history and differentiate recorded/received/reported time.
 - Tests exercise accepted and invalid input, original/reference fidelity, missing versions, constrained identity, transaction rollback/partial failure, restart and read-back consistency. Persist an explicit delivery key or indeterminate delivery identity as modeled in P1-03; prevent unsafe silent duplicate writes. Full retry/concurrent idempotency resolution follows in P1-07.
-- Document original payload storage, retention/access boundary, secret redaction, transaction success/failure and schema upgrade. No reprocessing workflow, buffering/historian or live connector.
+- Document stored-function signatures, repository contracts, runtime/migration role boundaries, guard command, original payload storage, retention/access boundary, secret redaction, transaction success/failure and schema upgrade. No reprocessing workflow, buffering/historian or live connector.
 
 ### Allowed Paths
 - src/indral/**
@@ -236,6 +238,7 @@ Implement minimal explicit PostgreSQL migrations and the evidence/intake reposit
 - fixtures/**
 - scripts/check-integration.sh
 - migrations/**
+- scripts/**
 
 ### Checks
 - bash scripts/check.sh
@@ -257,7 +260,7 @@ Complete the durable receipt/delivery transaction semantics of the existing Post
 - Document the delivery key scope and evidence/payload identity comparison, including how absent or unreliable native identifiers are represented and limits communicated. Retry of a committed known delivery reproduces its recorded outcome without additional accepted observations. A conflicting payload for the same key is visible and cannot silently override prior evidence.
 - Real independent/concurrent client tests cover two retries racing on the same delivery key, conflicting payload race, a failure after partial work/rollback, post-commit retry and restart, and distinct equal-valued samples producing separate observations. Include unidentifiable deliveries and coverage limits explicitly.
 - Keep original evidence and outcome lineage discoverable; transaction/migration and unit tests verify no untracked or incorrect accepted observation. No assumption of exactly-once protocol delivery or uniform ordering.
-- Reuse the repository and real PostgreSQL gate. No quarantine reprocessing, store-and-forward recovery or live adapters.
+- Reuse the typed repository/function boundary and real PostgreSQL gate. Implement database-level idempotency and concurrency invariants in versioned stored functions and constraints, not inline SQL or separate Python persistence logic. No quarantine reprocessing, store-and-forward recovery or live adapters.
 
 ### Allowed Paths
 - src/indral/**
@@ -290,7 +293,7 @@ Build the Phase 1 quarantine and bounded reprocessing capability on evidence-lin
 - Rejected input is discoverable with source/native locator, original evidence or durable reference, applicable contract/mapping version, diagnostic reason and status. Invalid data cannot appear as accepted fact; quarantine access, retention and credential/redaction rules are documented and exercised.
 - An explicit reprocessing request with corrected approved version and recorded actor/reason produces a new evidence-linked validation outcome without rewriting or losing the prior rejection; successful results follow P1-07 delivery/idempotency semantics with separately identified reprocessing.
 - Real PostgreSQL cases cover missing/invalid evidence, unauthorized/invalid request as applicable to local access boundary, failed reprocessing, repaired contract, repeated/retried reprocessing and restart. Previous accepted/rejected history remains discoverable. No silent fallback/acceptance or implicit live notifications.
-- Document a deterministic local inspection/reprocessing demonstration. No production UI, general correction/reconciliation or continuously scheduled recovery.
+- Implement quarantine queries and atomic reprocessing persistence through the typed repository/stored-function path, preserving the same permissions and boundary check. Document a deterministic local inspection/reprocessing demonstration. No production UI, general correction/reconciliation or continuously scheduled recovery.
 
 ### Allowed Paths
 - src/indral/**
@@ -807,7 +810,7 @@ Add one bounded, configurable generic SQL/historian-query acquisition path again
 - P1-23
 
 ### Acceptance
-- Use explicit read-only connection/credentials and a configured bounded query and paging or watermark contract; retain source/query/record identity, time/quality and coverage limits. Avoid unrestricted user SQL or a vendor historian dependency.
+- Use explicit read-only connection/credentials and an explicitly configured bounded source query kept outside Python source (SQL file/configuration) and paging or watermark contract; this acquisition exception never authorizes direct SQL against Indral-owned persistence; retain source/query/record identity, time/quality and coverage limits. Avoid unrestricted user SQL or a vendor historian dependency.
 - Real tests exercise schema drift, null/malformed values, repeated/late pages, connection interruption, failed query, stable delivery identity versus distinct records, explicit missing coverage and sanitized diagnostics.
 - Source changes are not written by adapter; verify read-only restrictions and isolated source/core credentials. Demonstrate accepted and quarantined results, reprocessing as applicable and deterministic replay through common evidence.
 - Document historian interoperability scope, requirements and limitations. Use separate temporary source provisioning with existing PostgreSQL test infrastructure and bounded teardown; no full historian or vendor-specific integration.

@@ -14,6 +14,7 @@ Indral is a local-first, read-only-by-default platform for integrating operation
 |---|---|
 | [Documentation index](docs/README.md) | Navigation and document conventions |
 | [Product scope](docs/PRODUCT.md) | Product goals, boundaries, exclusions and technology decisions |
+| [Architecture](docs/ARCHITECTURE.md) | Architectural overview and mandatory stored-function-only persistence model |
 | [Overall roadmap](docs/roadmap/ROADMAP.md) | Phases 1–8, dependencies and milestones |
 | [Phase 1 execution roadmap](docs/roadmap/phase-01/ROADMAP.md) | Codegrinder v2, first implementation PRs and gates |
 | [Coding agent instructions](AGENTS.md) | Engineering, unit coverage, integration and mandatory security checks |
@@ -28,6 +29,7 @@ Indral is a local-first, read-only-by-default platform for integrating operation
 | [Reference scenarios](docs/architecture/REFERENCE_SCENARIOS.md) | Domain-neutral fixtures and future manufacturing/building demonstrations |
 | [ADR-0001 — Foundation](docs/decisions/ADR-0001-foundation.md) | Formal baseline architectural decision and unresolved design items |
 | [ADR-0002 — Operational data integrity](docs/decisions/ADR-0002-operational-data-integrity.md) | Integrity requirements across the three Core phases |
+| [ADR-0003 — Stored-function-only persistence](docs/decisions/ADR-0003-stored-function-persistence.md) | Mandatory PostgreSQL repository and stored-function boundary |
 
 ## Development approach
 

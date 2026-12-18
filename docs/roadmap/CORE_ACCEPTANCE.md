@@ -38,6 +38,7 @@
 
 **Functional acceptance**
 - [ ] Values, native source references, timestamps, quality and ingestion state persist to PostgreSQL.
+- [ ] All Indral-owned PostgreSQL reads/writes use typed repository implementations invoking versioned stored functions. Mandatory boundary checks, real repository integration tests and runtime-role denial of direct table access pass ([ADR-0003](../decisions/ADR-0003-stored-function-persistence.md)).
 - [ ] Historical query and trend view show data from all four adapters consistently.
 - [ ] Generic events, alarms, acknowledgment state and device/connection health are queryable.
 - [ ] FastAPI/Jinja2/htmx UI provides live/current asset views, alarms, history and operational status; ECharts powers timelines.
