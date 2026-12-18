@@ -16,6 +16,7 @@ Indral is a local-first, read-only-by-default platform for integrating operation
 | [Product scope](docs/PRODUCT.md) | Product goals, boundaries, exclusions and technology decisions |
 | [Overall roadmap](docs/roadmap/ROADMAP.md) | Phases 1–8, dependencies and milestones |
 | [Phase 1 execution roadmap](docs/roadmap/phase-01/ROADMAP.md) | Codegrinder v2, first implementation PRs and gates |
+| [Coding agent instructions](AGENTS.md) | Engineering, unit coverage, integration and mandatory security checks |
 | [Codegrinder workflow](docs/development/CODEGRINDER.md) | Setup, local execution, verification and fixtures |
 | [Learning resources by phase](docs/learning/RESOURCES.md) | Free/low-cost courses, tutorials and exercises for every roadmap phase |
 | [OT Security learning track](docs/learning/OT_SECURITY.md) | CISA/INL training, IEC 62443, protocol security, detection, assessments and incident response |

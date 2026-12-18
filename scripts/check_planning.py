@@ -44,8 +44,10 @@ def main() -> None:
         tracked(PROMPT_DIR / name)
     metadata = roadmap.read_text(encoding="utf-8").split("\n## ", 1)[0]
     checks_start = metadata.find("\nrequired-checks:\n")
-    if checks_start < 0 or "- indral-ci" not in metadata[checks_start:].splitlines():
-        raise SystemExit("Configured roadmap must require the indral-ci check")
+    required_checks = {"- indral-ci", "- indral-security"}
+    if checks_start < 0 or not required_checks.issubset(metadata[checks_start:].splitlines()):
+        raise SystemExit("Configured roadmap must require indral-ci and indral-security")
+    tracked(ROOT / "AGENTS.md")
     tracked(ROOT / ".github" / "workflows" / "ci.yml")
     print(f"Planning inputs verified: {roadmap.relative_to(ROOT)} and {len(SEEDS)} prompt/guide files")
 

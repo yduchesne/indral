@@ -123,12 +123,12 @@ Listed resources are educational and do not prescribe implementation dependencie
 
 ## First executable roadmap
 
-[Phase 1 — Codegrinder v2 roadmap](phase-01/ROADMAP.md) defines the ordered implementation PRs for connectivity and ingestion integrity. See [Codegrinder setup and execution](../development/CODEGRINDER.md) for the configured workflow, local checks and host prerequisites. Phases 2–8 retain the product-level scope here and receive separate execution roadmaps as their designs mature. Keep each phase's execution roadmap and related phase-specific planning artifacts in `docs/roadmap/phase-<NN>/` using a zero-padded two-digit phase number, with `ROADMAP.md` as the Codegrinder entry point (for example, `docs/roadmap/phase-02/ROADMAP.md`). This overall roadmap and the shared Core acceptance plan remain at `docs/roadmap/`.
+[Phase 1 — Codegrinder v2 roadmap](phase-01/ROADMAP.md) defines 29 dependency-ordered, independently reviewable implementation PRs for connectivity and ingestion integrity (28 capability slices plus an early security-tooling baseline). See the [decomposition and acceptance crosswalk](phase-01/DECOMPOSITION.md). See [Codegrinder setup and execution](../development/CODEGRINDER.md) for the configured workflow, local checks and host prerequisites. Phases 2–8 retain the product-level scope here and receive separate execution roadmaps as their designs mature. Keep each phase's execution roadmap and related phase-specific planning artifacts in `docs/roadmap/phase-<NN>/` using a zero-padded two-digit phase number, with `ROADMAP.md` as the Codegrinder entry point (for example, `docs/roadmap/phase-02/ROADMAP.md`). This overall roadmap and the shared Core acceptance plan remain at `docs/roadmap/`.
 
 ## Initial next PRs — implementation sequencing overview
 
-1. P1 technical contract: canonical IDs, source registry/authority declarations, observation and evidence model, versioned intake contracts, adapter capability matrix and error/quality states.
-2. Deterministic fixture, durable intake/validation/quarantine and first vertical protocol slice with replay and integration tests.
+1. P1 quality/security foundation and technical contracts: establish the package, minimum 85% unit coverage, CI/security gates, canonical IDs, source registry/authority declarations, observation/evidence models, versioned intake contracts and error/quality states.
+2. Real PostgreSQL test infrastructure; minimal durable intake, idempotency and quarantine; common adapter lifecycle and deterministic capture/replay; first vertical protocol slice.
 3. Remaining protocol slices, each with native metadata and fault tests; bounded file, historian/SQL and REST examples with drift tests and replay coverage.
 4. P2 historian and durable recovery; generic event processing, alarm lifecycle, quality diagnostics and UI.
 5. P3 bitemporal schema, conflict/reconciliation model, historical reconstruction, rule evaluation and investigation UI.

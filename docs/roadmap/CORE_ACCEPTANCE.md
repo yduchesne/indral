@@ -5,7 +5,7 @@
 ## Shared quality gates (every phase)
 
 - Repeatable setup, deterministic test fixtures and documented test commands.
-- Unit, integration and end-to-end tests for each new vertical slice; security and fault cases relevant to that slice.
+- Unit, integration and end-to-end tests for each new vertical slice; security and fault cases relevant to that slice. Minimum 85% unit-test statement coverage across the production package, Ruff and strict Mypy; real integration remains independent. Both `indral-ci` and `indral-security` are required hosted gates. See [AGENTS.md](../../AGENTS.md) for concrete commands, security scans and exception policy.
 - Explicit schemas/contracts, migrations, API error responses and version compatibility expectations.
 - Source provenance, validation outcomes, quality, mapping and rule versions retained wherever data is transformed.
 - Record ids and explicit retention/access rules preserve traceability; historical corrections and reprocessing keep prior outcomes discoverable.
@@ -78,4 +78,4 @@ A phase is complete only after automated tests, reproducible documented local se
 
 ## Design-work still required
 
-Protocol-specific Python library/version evaluation; authoritative source ID format; versioned contract, provenance and quarantine schema; schema and partitioning; durable intake and replay semantics; event identity and late-data rules; notification safety; source authority/reconciliation and manual resolution policy; graph traversal interface; event/correction identity; time consistency and clock policy; test topology; app modularity; deployment. Separate design PRs must resolve these before implementation.
+Protocol-specific Python library/version evaluation; authoritative source ID format; versioned contract, provenance and quarantine schema; schema and partitioning; durable intake and replay semantics; event identity and late-data rules; notification safety; source authority/reconciliation and manual resolution policy; graph traversal interface; event/correction identity; time consistency and clock policy; test topology; app modularity; deployment. Resolve applicable decisions in the detailed implementation plan or an earlier scoped contract PR before implementing the corresponding capability. Future-phase decisions remain deferred until their own execution roadmaps.
