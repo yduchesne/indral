@@ -1,6 +1,6 @@
 # Implementing Indral with Codegrinder
 
-Indral's [product roadmap](../roadmap/ROADMAP.md) describes phases and product outcomes. The first executable [Phase 1 roadmap](../roadmap/PHASE_1_ROADMAP.md) uses Codegrinder's version 2 format. It contains 13 pending PR cycles from the Python foundation through Core connectivity and ingestion-integrity qualification.
+Indral's [product roadmap](../roadmap/ROADMAP.md) describes phases and product outcomes. The first executable [Phase 1 roadmap](../roadmap/phase-01/ROADMAP.md) uses Codegrinder's version 2 format. It contains 13 pending PR cycles from the Python foundation through Core connectivity and ingestion-integrity qualification.
 
 ## Configuration
 
@@ -22,13 +22,13 @@ grind explain -c roadmap -d
 grind explain -c prompts -d
 ```
 
-Confirm that the configured roadmap is `docs/roadmap/PHASE_1_ROADMAP.md`, the next PR is `P1-01`, the prompt directory is repository-local and the merge policy is the one intended. When ready to begin implementation:
+Confirm that the configured roadmap is `docs/roadmap/phase-01/ROADMAP.md`, the next PR is `P1-01`, the prompt directory is repository-local and the merge policy is the one intended. When ready to begin implementation:
 
 ```bash
 grind run
 ```
 
-The configured automatic merge policy lets Codegrinder proceed after independent review and the required hosted check pass. For a manually reviewed merge policy use `grind run --merge-mode manual` or update `[workflow].merge_mode` in `grind.toml`. The implementation roadmap is not the same document as the higher-level product roadmap. Subsequent phases get separate executable roadmaps.
+The configured automatic merge policy lets Codegrinder proceed after independent review and the required hosted check pass. For a manually reviewed merge policy use `grind run --merge-mode manual` or update `[workflow].merge_mode` in `grind.toml`. The implementation roadmap is not the same document as the higher-level product roadmap. Subsequent phases get separate executable roadmaps under `docs/roadmap/phase-<NN>/ROADMAP.md`, using two-digit zero-padded phase numbers. Update `grind.toml` to select the next phase's entry point after the previous phase is complete.
 
 ## Verification progression
 

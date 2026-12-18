@@ -123,7 +123,7 @@ Listed resources are educational and do not prescribe implementation dependencie
 
 ## First executable roadmap
 
-[Phase 1 — Codegrinder v2 roadmap](PHASE_1_ROADMAP.md) defines the ordered implementation PRs for connectivity and ingestion integrity. See [Codegrinder setup and execution](../development/CODEGRINDER.md) for the configured workflow, local checks and host prerequisites. Phases 2–8 retain the product-level scope here and receive separate execution roadmaps as their designs mature.
+[Phase 1 — Codegrinder v2 roadmap](phase-01/ROADMAP.md) defines the ordered implementation PRs for connectivity and ingestion integrity. See [Codegrinder setup and execution](../development/CODEGRINDER.md) for the configured workflow, local checks and host prerequisites. Phases 2–8 retain the product-level scope here and receive separate execution roadmaps as their designs mature. Keep each phase's execution roadmap and related phase-specific planning artifacts in `docs/roadmap/phase-<NN>/` using a zero-padded two-digit phase number, with `ROADMAP.md` as the Codegrinder entry point (for example, `docs/roadmap/phase-02/ROADMAP.md`). This overall roadmap and the shared Core acceptance plan remain at `docs/roadmap/`.
 
 ## Initial next PRs — implementation sequencing overview
 

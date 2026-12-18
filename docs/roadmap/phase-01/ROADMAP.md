@@ -9,10 +9,10 @@ required-checks:
 - indral-ci
 
 <!--
-Scope and exit requirements: ROADMAP.md, CORE_ACCEPTANCE.md, ../architecture/CONNECTIVITY.md,
-../architecture/OPERATIONAL_DATA_INTEGRITY.md, ../architecture/REFERENCE_SCENARIOS.md and ../architecture/TEMPORAL_MODEL.md.
-Learning: ../learning/RESOURCES.md and ../learning/OT_SECURITY.md.
-Run after the planning/bootstrap PR is merged. See ../development/CODEGRINDER.md for operator prerequisites and checks.
+Scope and exit requirements: ../ROADMAP.md, ../CORE_ACCEPTANCE.md, ../../architecture/CONNECTIVITY.md,
+../../architecture/OPERATIONAL_DATA_INTEGRITY.md, ../../architecture/REFERENCE_SCENARIOS.md and ../../architecture/TEMPORAL_MODEL.md.
+Learning: ../../learning/RESOURCES.md and ../../learning/OT_SECURITY.md.
+Run after the planning/bootstrap PR is merged. See ../../development/CODEGRINDER.md for operator prerequisites and checks.
 This is the execution contract; per-PR implementation plans refine interfaces, tests and migration details.
 All PRs start pending. Changes to the execution contract follow Codegrinder's roadmap amendment procedure.
 -->

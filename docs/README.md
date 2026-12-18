@@ -7,7 +7,7 @@
 - [Project README](../README.md) — short product description, project status and entry points.
 - [Product definition and scope](PRODUCT.md) — goals and exclusions.
 - [Overall roadmap and dependencies](roadmap/ROADMAP.md) — Phases 1–8, including independent domain applications.
-- [Phase 1 Codegrinder roadmap](roadmap/PHASE_1_ROADMAP.md) — ordered implementation PRs and acceptance gates.
+- [Phase 1 Codegrinder roadmap](roadmap/phase-01/ROADMAP.md) — ordered implementation PRs and acceptance gates.
 - [Codegrinder setup and execution](development/CODEGRINDER.md) — configuration, commands and verification prerequisites.
 - [Learning resources and practical exercises](learning/RESOURCES.md) — curated free/affordable courses, tutorials and reference material for every roadmap topic.
 - [Dedicated OT Security learning track](learning/OT_SECURITY.md) — cross-phase ICS/OT cybersecurity courses, PKI, segmentation, monitoring and incident response.
