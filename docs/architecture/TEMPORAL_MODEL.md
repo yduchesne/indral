@@ -36,6 +36,12 @@ The time selected for a measurement query may be a window, not a single instant.
 - Persist supporting source IDs, records, import mappings, validity basis and correction lineage.
 - Query handling must never return a misleading "not present" result when data is incomplete, invalid or query budget is exhausted.
 
+## Historical integrity and reconciliation
+
+Operational facts can have competing assertions. Preserve origination, validity, quality, mappings, applicable authority and rule versions and the resolution history. Reconciliation compares facts with compatible identity, semantics, units and time basis. It may select a supported fact or report an unresolved discrepancy; both outcomes carry evidence. Historical T/K queries preserve the recorded view, including earlier conflicts and later corrections. A manual resolution must be auditable and cannot erase original evidence.
+
+Historical rule evaluation can also apply a specified rule/configuration version to a specified evidence set in an isolated run. A hypothetical result is distinct from the actual recorded decision. Later evidence cannot silently appear in a contemporaneous K view. See [Operational data integrity](OPERATIONAL_DATA_INTEGRITY.md).
+
 ## Illustrative scenario
 
 09:58 a vibration anomaly occurs; 10:02 a pump fault is logged; 10:06 a production delay occurs; 11:30 a disconnected gateway delivers buffered 09:58 measurements.
@@ -48,9 +54,9 @@ To claim what the human operator knew at 10:00, the record would additionally ne
 
 ## Phase sequencing
 
-- **Phase 1:** canonical IDs; source identity; timestamp/quality fields; mapping provenance; immutable reference evidence conventions.
-- **Phase 2:** durable historian, event/alarm log, reliable intake, retention policies that do not erase required reconstruction history.
-- **Phase 3:** bitemporal tables, correction semantics, versioned relations, reconstruction engine, evidence views, Cytoscape.js graph and ECharts timelines.
+- **Phase 1:** canonical IDs; source registry/authority declarations; timestamp/quality fields; versioned contracts/mappings; evidence, validation, quarantine and replay conventions.
+- **Phase 2:** durable historian, event/alarm/notification log, reliable intake and processing rule versions, freshness/quality, retention policies that do not erase required reconstruction history.
+- **Phase 3:** bitemporal tables, correction semantics, versioned relations and facts, source-policy and rule histories, reconciliation, reconstruction engine, evidence views, Cytoscape.js graph and ECharts timelines.
 - **Phases 4–5:** domain-specific relationship types, incidents and derived analytics consume these services.
 
 ## Deferred to detailed design

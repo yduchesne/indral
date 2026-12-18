@@ -22,6 +22,10 @@ Support the capability when it is advertised and tested. Do not claim a uniform 
 5. **Delivery:** account for duplicates, out-of-order arrivals, buffering, lost intervals, reconnect and replay; never silently infer complete data coverage.
 6. **Errors/telemetry:** structured failures, retry/backoff limits, metrics, trace/correlation IDs; distinguish protocol exception from a process alarm.
 7. **Safety:** read-only by default and no generic actuation/write API. Device credentials and network configuration must not be logged.
+8. **Integrity:** identify the source, contract and mapping version for every accepted or rejected input. Preserve original evidence or durable references, validation outcomes, quality and source time. Quarantine invalid input and expose contract drift. Keep legitimate repeated observations distinct from retry duplicates.
+9. **Replay:** capture reproducible fixture inputs and replay through the same intake boundary with controlled clocks and configuration versions; isolate from live history, external notifications and device control.
+
+See [Operational data integrity](OPERATIONAL_DATA_INTEGRITY.md) for common requirements. Phase 1 also includes bounded generic read-only CSV/Excel, REST and historian/SQL examples. These use the shared intake contract and do not expand the four protocol adapter conformance matrix or dictate vendor-specific domain integration.
 
 ## Important non-equivalences
 
@@ -38,11 +42,13 @@ Support the capability when it is advertised and tested. Do not claim a uniform 
 - A second source with the same display label does not collide with the first.
 - Lack of source timestamps is handled explicitly.
 - Capability tests verify rejected writes/controls.
+- Versioned contract tests reject drift and malformed input with durable evidence references and observable validation outcomes.
+- Deterministic replay verifies accepted/rejected records, missing data, duplicate delivery and isolation.
 - BACnet discovery and known-device configurations are both covered in suitable local test topologies.
 - OPC UA subscriptions and BACnet COV are tested where fixtures support them; unsupported capability is reported, not fabricated.
 
 ## Phase 2 integration
 
-Each adapter must feed the *same* historian/event intake contract, with source-specific metadata preserved. UI and core historical queries must not branch on assumptions like "every measurement came from a PLC" or "all BACnet values are HVAC values".
+Each adapter and generic intake path must feed the *same* historian/event intake contract, with source-specific metadata, evidence and validation outcomes preserved. Phase 2 completes durable store-and-forward and restart recovery and makes quality, freshness and quarantine visible. UI and core historical queries must not branch on assumptions like "every measurement came from a PLC" or "all BACnet values are HVAC values".
 
 Final selection of Python libraries, transport/version support and precise coverage must be locked in before implementing each adapter.

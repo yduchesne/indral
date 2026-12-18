@@ -10,12 +10,13 @@ flowchart TB
     PLC["Plant equipment and simulated devices"]
     IGN["Ignition (optional external SCADA)"]
     BIZ["MES / CMMS or BAS systems (domain-specific)"]
+    EXT["Generic file, historian / SQL and REST sources"]
   end
   subgraph Core["Indral Core — Phases 1–3"]
     ADP["Modbus · OPC UA · MQTT · BACnet adapters"]
-    NORM["Source identity + normalization + quality"]
-    OPS["Historian · assets · events · alarms"]
-    TEMP["Bitemporal graph + evidence + reconstruction"]
+    NORM["Source registry + validated intake + evidence"]
+    OPS["Historian · events · alarms · quality"]
+    TEMP["Bitemporal graph · reconciliation · reconstruction"]
     API["Investigation/API + generic UI"]
     DB[("PostgreSQL — authoritative")]
     ADP --> NORM --> OPS --> TEMP --> API
@@ -28,6 +29,7 @@ flowchart TB
   end
   PLC --> ADP
   IGN --> ADP
+  EXT --> NORM
   BIZ --> MFG
   BIZ --> BAS
   MFG <--> API
@@ -40,12 +42,14 @@ The diagram represents dependency direction, not necessarily synchronous calls, 
 
 | Capability | Core responsibility | Must **not** assume |
 |---|---|---|
-| Source and connection | Endpoint configuration, protocol identity, health, capabilities, diagnostics | PLC-only topology; BACnet == HVAC |
+| Source and connection | Endpoint configuration, source registry, authority declarations, protocol/native identity, health, capabilities, diagnostics | PLC-only topology; BACnet == HVAC |
+| Intake and integrity | Versioned contracts, normalization, lineage, quality validation, quarantine, idempotent delivery and isolated replay | Spreadsheet layout is permanent; every source has equal authority |
 | Asset and relation | Stable IDs, typed edges, containment/dependency primitives | ISA-95 hierarchy mandatory; zones/production lines hardcoded |
 | Telemetry | Measurements, units, observation/receipt times, source quality, archival | All signals have a trusted source timestamp |
-| Events and alarms | Generic occurrences, transitions, severity, acknowledgment metadata | OEE/downtime reason code or comfort threshold semantics |
+| Events and alarms | Generic occurrences, state transitions, debounce/hysteresis, severity, acknowledgment, suppression and notification history | OEE/downtime reason code or comfort threshold semantics |
 | Historian | Historical queries, retention, duplicates, corrections, provenance | Production/occupancy calendar |
-| Temporal intelligence | Bitemporal entities/edges, evidence ledger, historic reconstruction | Any particular manufacturing or building ontology |
+| Reconciliation | Comparable assertions, fact-specific authority, tolerance/windows, disagreements, versioned resolutions | Universal business definitions or one preferred source for every fact |
+| Temporal intelligence | Bitemporal entities/edges/facts, evidence ledger, historical reconstruction and rule evaluation | Any particular manufacturing or building ontology |
 | UI and APIs | Generic asset/history/alarm/timeline/graph views and query endpoints | React; MES or BAS-specific dashboards |
 
 ## Domain-owned concepts
@@ -60,8 +64,9 @@ A new domain may introduce its own relational tables, external API endpoints, sc
 
 - Core records canonical asset IDs separately from protocol-native address/object IDs, using explicit source-to-asset mappings with provenance and effective history.
 - Domain services attach domain facts and relationships to canonical IDs through documented APIs/repositories.
-- Persist raw-source references and normalized results; retain enough native metadata to re-interpret an observation after mapping changes.
-- Core holds authoritative relational and temporal records in PostgreSQL. Quervant can later index projections, but cannot silently become the source of truth.
+- Persist received evidence or durable native references, normalized results, validation outcomes and mapping/contract versions. Retain enough metadata to explain or re-interpret an observation after mapping changes.
+- Core provides generic authority, validation, replay, reconciliation and audited resolution mechanisms. Domain modules configure business meanings, comparable facts and policies. See [Operational data integrity](OPERATIONAL_DATA_INTEGRITY.md).
+- Core holds authoritative relational and temporal records in PostgreSQL. Quervant can later index projections, but cannot silently become the source of truth. All Indral-owned production PostgreSQL reads and writes use typed repository interfaces and implementations that invoke versioned stored functions; inline application SQL in Python is prohibited. See [ADR-0003](../decisions/ADR-0003-stored-function-persistence.md).
 - Domain-specific rules can classify or correlate events, but must distinguish asserted facts from derived results. Inference and investigation layers should expose evidence and rules used.
 
 ## Implementation posture
